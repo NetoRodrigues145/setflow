@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SetFlow · Repertório</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0c10;color:#f4f7fa;font:17px/1.5 system-ui,sans-serif;color-scheme:dark}header{border-bottom:1px solid #313b49}nav,main{max-width:1190px;margin:auto;padding:0 5%}nav,.row,.bar,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav{min-height:86px}button,input,textarea,select{color:inherit;background:#151b24;border:1px solid #8899ae;border-radius:10px;font:inherit;padding:12px 18px;min-height:48px;min-width:0}button{cursor:pointer;font-weight:600}button:hover{border-color:#00f0ff;color:#00f0ff}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #ffdb62;outline-offset:4px}button.primary{background:#00f0ff;color:#0a0c10;border-color:#00f0ff}button.primary:hover{background:#86f8ff}nav button,.plain{padding:9px 6px;border:0;background:transparent;color:#b6c3d2;border-radius:0}nav [aria-current]{color:#00f0ff;box-shadow:inset 0 -3px}#logo{font-size:27px;color:white;font-weight:800;letter-spacing:-1px;display:flex;align-items:center;gap:9px;margin-right:26px}.end{margin-left:auto}.muted,small{color:#b6c3d2}small{font-size:15px;font-weight:400}.k{color:#00f0ff;font:600 14px monospace;letter-spacing:2px;text-transform:uppercase}main{padding-block:clamp(30px,7vh,80px)}h1{font-size:clamp(34px,4vw,54px);line-height:1.12;letter-spacing:-.045em;margin:0 0 32px}h2{font-size:23px;margin:46px 0 20px;letter-spacing:-.5px}input,textarea,select{width:100%}input::placeholder,textarea::placeholder{color:#b6c3d2}.search{flex:1;min-width:200px;position:relative}.search svg{position:absolute;left:20px;top:19px;color:#b6c3d2}.search input{padding-left:57px;height:62px}.bar .primary{height:62px;padding-inline:24px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}.card{text-align:left;overflow:hidden;padding:0;border:1px solid #74869c;border-radius:16px}.cover{display:block;width:100%;background:#111721}.desc{display:block;padding:19px 21px 23px;font-size:20px}.desc small{display:block;margin-top:5px}.arr{float:right;color:#00f0ff;font-size:25px}.song{display:flex;align-items:center;width:100%;text-align:left;gap:16px;margin:12px 0;overflow-wrap:anywhere}.song small{display:block}.song b,strong{color:#00f0ff}.song span:nth-child(2){flex:1}.field{flex:1;min-width:min(100%,220px)}label{display:block;margin:12px 0}label input,textarea{margin-top:7px}textarea{font:16px/1.55 monospace;height:245px;white-space:pre;tab-size:4}dialog{width:min(92%,730px);background:#101722;color:inherit;border:1px solid #8899ae;border-radius:18px;padding:clamp(16px,4vw,36px)}dialog::backdrop{background:#000c}dialog h2{margin:0}#sheet{font:21px/1.55 monospace;white-space:pre;tab-size:4;overflow:auto;max-height:54vh;min-height:220px;background:#151b24;border-radius:14px;padding:24px;margin:20px 0;scrollbar-color:#8899ae #151b24}#sheet em{font-style:normal;color:#b6c3d2;font-weight:bold}#sheet strong{font-weight:bold}.title{margin:14px 0;font-size:clamp(27px,4vw,40px);overflow-wrap:anywhere}#warn{color:#ffdb62;text-align:center}#notice:empty{display:none}#notice{padding:12px;color:#00f0ff}#logo svg{width:36px}footer{justify-content:space-between}main:focus{outline:none}body.stage header{display:none}body.stage main{padding-top:18px}body.stage #sheet{max-height:64vh} .filters select{flex:1;min-width:min(220px,100%)}.card:hover{transform:translateY(-2px)}
+@media(max-width:650px){nav{gap:8px;min-height:72px;font-size:15px}#logo{margin:0 auto 0 0;font-size:22px}#logo svg{width:25px}nav small{display:none}.bar>*{width:100%}.bar .primary{height:52px}.row,footer{gap:8px}button{padding:10px 12px}.song{gap:9px}#sheet{padding:15px 10px}.cover{max-height:125px}h2{margin-top:30px}.desc{padding:15px}footer button{flex:auto}.cards{grid-template-columns:1fr}}
+.listhead,.track,.choice{display:flex;align-items:center;gap:12px}.listhead{margin:42px 0 20px;justify-content:space-between;flex-wrap:wrap}.listhead h2{margin:0}.tools{margin-bottom:18px}.track .song{flex:1;min-width:0}.track .row{gap:6px}.track .row button{padding:8px 14px}.choice{padding:10px;border-bottom:1px solid #405064;cursor:pointer;margin:0}.choice input{width:23px;height:23px;min-height:0;margin:0;accent-color:#00f0ff;flex:none}.choice small{display:block}.choice span{flex:1}.choice:has(:checked){background:#152832}#choices{max-height:42vh;overflow:auto;margin:15px 0;padding:3px}#feedback,.choice,.desc,dialog p,.k{overflow-wrap:anywhere}#feedback{color:#00f0ff;padding-top:14px}@media(max-width:650px){.track{display:block;margin-bottom:22px}.track .row{justify-content:flex-end}.listhead{margin-top:28px}}
+.create{max-width:610px;margin:auto;padding:clamp(16px,4vw,40px);border:1px solid #8899ae;border-radius:16px;background:#101722}.create label{margin-top:30px}.create .row{justify-content:flex-end}</style>
+<header><nav><button id="logo" onclick="go('home')" aria-label="SetFlow, início"><svg viewBox="0 0 36 36" stroke="#00f0ff" stroke-width="3.4" stroke-linecap="round"><path d="M3 15v6M9 9v18M15 3v30M21 12v12M27 7v22M33 15v6"/></svg>SetFlow</button><button id="home" onclick="go('home')">Início</button><button id="lib" onclick="go('lib')">Biblioteca</button><small class="end">Protótipo local</small></nav></header>
+<div id="warn" role="alert"></div><main tabindex="-1"></main><dialog aria-labelledby="dt"></dialog>
+<script>
+const $=x=>document.querySelector(x),main=$('main'),dlg=$('dialog'),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),key='setlist-prototipo-v1'
+const seed=[['Primeira luz','Horizonte','B','B   E/B   B   B/D#   E','A manhã desenha o horizonte','E a luz atravessa a nossa janela'],['Margem do rio','Vozes do Norte','G','G   D/F#   Em   C','O vento sopra pela margem','O rio leva a minha canção'],['Casa aberta','Horizonte','D','D   A   Bm   G','A porta aberta para o dia','A mesa posta para quem chegar'],['Outra estação','Trio Aurora','C','C   G   Am   F','A chuva veio de mansinho','E fez brotar outra estação'],['Sobre as águas','Vozes do Norte','E','E   B   C#m   A','Eu vejo a ponte lá de longe','A lua brilha sobre as águas'],['Caminho de volta','Trio Aurora','A','A   E   F#m   D','Eu volto pela mesma estrada','Com uma história pra contar']]
+let db={songs:seed.map(([name,artist,t,ch,l,m],i)=>{let [a,b,c,d]=ch.split(/ +/),v=a+'          '+b+'          '+c+'\n'+l+'\n    '+d+'        '+(i?b:'F#7(4/9)')+'        '+a+'\n'+m;return {name,artist,raw:'Tom: '+t+'\n\n[Intro]  '+ch+'\n\n[Primeira parte]\n'+v+'\n\n[Refrão]\n'+ch+'\n'+m+'\n'+ch+'\n'+l+'\n\n[Instrumental]\n'+ch+'\n\n[Refrão]\n'+v+'\n\n[Final]  '+a}}),lists:[{n:'Culto de domingo',ids:[1,2,0,3,4,5]},{n:'Ensaio acústico',ids:[3,1,0,5]},{n:'Louvor • sexta',ids:[4,2,5]}],recent:[0,1,2],pos:{},size:21}
+function warn(){$('#warn').textContent='Armazenamento indisponível. As alterações podem se perder ao fechar.'}
+try{db=JSON.parse(localStorage.getItem(key))||db}catch{warn()}
+function save(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch{warn();return false}}
+let view='home',queue=[],idx=0,scope='all',back='home',timer,plain=false
+const nameOf=i=>db.songs[i].name||'Sem título '+String(i+1).padStart(2,'0'),tone=s=>s.raw.match(/Tom\s*:\s*([A-G][#b]?m?)/i)?.[1]||'—'
+function wave(j){let lines='';for(let i=0;i<29;i++){let d='';for(let x=0;x<=340;x+=2){let a=x/340,y=82+Math.sin(x*.021+i*.083+j*2)*Math.cos(x*.009+j)*47+(i-14)*(2.6+Math.cos(x*.023+j)*1.65);d+=(x?'L':'M')+x+' '+y.toFixed(1)}lines+='<path d="'+d+'"/>'}return '<svg class="cover" aria-hidden="true" viewBox="0 0 340 164" preserveAspectRatio="none" fill="none" stroke="'+['#00f0ff','#c4a8ff','#ffab89'][j%3]+'" stroke-width="1.2">'+lines+'</svg>'}
+function go(v,msg=''){stop();view=v;document.body.classList.remove('stage');for(let x of ['home','lib']){let el=$('#'+x);el.removeAttribute('aria-current');if(x===v)el.setAttribute('aria-current','page')}
+main.innerHTML='<h1>'+(v==='home'?'Seu repertório':'Biblioteca')+'</h1>'+(v==='lib'?'<div class="row tools"><button onclick="newPlaylist()">＋ Nova playlist</button><button onclick="allLists()">Minhas playlists</button></div>':'')+'<div class="bar"><div class="search"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M16 16l7 7"/></svg><input type="search" id="q" aria-label="Buscar música ou artista" placeholder="Buscar música ou artista" oninput="filterSongs()"></div><button class="primary" onclick="edit()">＋ Importar cifra</button></div><div role="status" id="notice">'+esc(msg)+'</div>'+(v==='lib'?'<div class="row filters" style="margin-top:18px"><select aria-label="Artista" id="artist" onchange="filterSongs()"><option value="">Todos os artistas</option>'+[...new Set(db.songs.map(s=>s.artist).filter(Boolean))].map(a=>'<option>'+esc(a)+'</option>').join('')+'</select><select aria-label="Playlist" id="list" onchange="filterSongs()"><option value="">Todas as playlists</option>'+db.lists.map((l,j)=>'<option value="'+j+'">'+esc(l.n)+'</option>').join('')+'</select></div>':'')+'<section id="results"></section>';filterSongs();main.focus();scrollTo(0,0)}
+function filterSongs(){let q=norm($('#q').value),a=$('#artist')?.value,l=$('#list')?.value;if(view==='home'&&!q){$('#results').innerHTML='<div class="listhead"><h2>Playlists recentes</h2><button onclick="newPlaylist()">＋ Nova playlist</button></div><div class="cards">'+db.recent.slice(0,3).map(j=>'<button class="card" onclick="playlist('+j+')">'+wave(j)+'<span class="desc"><span class="arr">→</span>'+esc(db.lists[j].n)+'<small>'+db.lists[j].ids.length+(db.lists[j].ids.length===1?' música':' músicas')+'</small></span></button>').join('')+'</div>';return}
+queue=db.songs.map((s,i)=>i).reverse().filter(i=>{let s=db.songs[i];return norm(nameOf(i)+' '+s.artist).includes(q)&&(!a||s.artist===a)&&(!l||db.lists[l].ids.includes(i))});scope=l?'list'+l:'all';rows(q?'Resultados':'Músicas')}
+function rows(title){$('#results').innerHTML='<h2>'+esc(title)+' · '+queue.length+'</h2>'+queue.map((i,j)=>'<button class="song" onclick="readSong('+j+')"><small>'+String(j+1).padStart(2,'0')+'</small><span>'+esc(nameOf(i))+'<small>'+esc(db.songs[i].artist||'Artista não informado')+'</small></span><b>'+esc(tone(db.songs[i]))+'</b> →</button>').join('')||'';if(!queue.length)$('#results').innerHTML+='<p>Nenhuma música encontrada. Tente outro título ou artista.</p>'}
+function allLists(){
+ dlg.innerHTML='<div class="row"><h2 id="dt">Minhas playlists</h2><button class="end" aria-label="Fechar" onclick="dlg.close()">✕</button></div>'+db.recent.map(j=>'<button class="song" onclick="dlg.close();playlist('+j+')"><span>'+esc(db.lists[j].n)+'</span><span class="end">→</span></button>').join('')
+ dlg.showModal()
+}
+function newPlaylist(){
+ const origin=view
+ main.innerHTML=`<section class="create"><h1 class="title">Nova playlist</h1>
+ <label>Nome da playlist<input id="pn" placeholder="Ex. Ensaio de sábado" maxlength="100" required aria-describedby="invalid"></label>
+ <p role="alert" id="invalid" style="color:#ffdb62"></p>
+ <div class="row"><button type="button" id="cancel">Cancelar</button><button type="button" id="create" class="primary">Criar playlist</button></div></section>`
+ const field=$('#pn'), create=$('#create')
+ $('#cancel').onclick=()=>go(origin)
+ field.oninput=()=>{$('#invalid').textContent='';field.removeAttribute('aria-invalid')}
+ create.onclick=()=>{
+  const n=field.value.trim()
+  if(!n){$('#invalid').textContent='Digite um nome para a playlist.';field.setAttribute('aria-invalid','true');field.focus();return}
+  create.disabled=true
+  const j=db.lists.push({n,ids:[]})-1
+  playlist(j,true)
+ }
+ field.onkeydown=e=>{
+  if(e.isComposing||e.repeat)return
+  if(e.key==='Enter'){e.preventDefault();create.click()}
+  if(e.key==='Escape')go(origin)
+ }
+ field.focus()
+}
+function pickSongs(j){
+ const l=db.lists[j],chosen=new Set(l.ids)
+ dlg.innerHTML=`<div class="row"><h2 id="dt">Adicionar músicas</h2><button class="end" aria-label="Fechar" onclick="dlg.close()">✕</button></div>
+ <p class="muted">${esc(l.n)} · Selecione na ordem em que vai tocar.</p>
+ <input type="search" id="find" placeholder="Buscar música ou artista" aria-label="Buscar música ou artista" autofocus>
+ <div id="choices"></div><footer><button onclick="dlg.close()">Cancelar</button><button class="primary" id="apply"></button></footer>`
+ const update=()=>{let n=chosen.size-l.ids.length;$('#apply').textContent='Adicionar ('+n+')';$('#apply').disabled=!n}
+ function show(){
+  const q=norm($('#find').value)
+  $('#choices').innerHTML=db.songs.map((s,i)=>i).reverse().filter(i=>norm(nameOf(i)+' '+db.songs[i].artist).includes(q)).map(i=>{
+   const exists=l.ids.includes(i)
+   return `<label class="choice"><input type="checkbox" value="${i}" ${chosen.has(i)?'checked':''} ${exists?'disabled':''}><span>${esc(nameOf(i))}<small>${esc(db.songs[i].artist||'Artista não informado')}</small></span>${exists?'<small>Na playlist</small>':''}</label>`
+  }).join('')||'<p>Nenhuma música encontrada.</p>'
+ }
+ $('#choices').onchange=e=>{const i=Number(e.target.value);if(!l.ids.includes(i)){if(e.target.checked)chosen.add(i);else chosen.delete(i)}update()}
+ $('#find').oninput=show
+ $('#apply').onclick=()=>{l.ids=[...chosen];dlg.close();playlist(j)}
+ show();update();dlg.showModal()
+}
+function playlist(j,created=false){
+ stop();document.body.classList.remove('stage');view='playlist';scope='list'+j;queue=db.lists[j].ids.slice()
+ db.recent=[j,...db.recent.filter(x=>x!==j)];const saved=save()
+ for(const el of document.querySelectorAll('nav [aria-current]'))el.removeAttribute('aria-current')
+ main.innerHTML=`<button class="plain" onclick="go('home')">← Início</button><h1 class="title">${esc(db.lists[j].n)}</h1>
+ ${created?'<p role="status" style="color:#00f0ff">'+(saved?'✓ Playlist criada e salva neste navegador.':'Playlist criada apenas nesta sessão. O navegador bloqueou o salvamento.')+'</p>':''}
+ <div class="row"><button class="primary" id="addSongs" onclick="pickSongs(${j})">＋ Adicionar músicas</button><span id="plays" class="row"></span></div>
+ <section id="results"></section><div id="feedback" role="status"></div>`
+ drawList();main.focus();scrollTo(0,0)
+}
+function drawList(){
+ const n=queue.indexOf(db.pos[scope])
+ $('#plays').innerHTML=(n>=0?'<button onclick="readSong('+n+')">Continuar</button>':'')+(queue.length?'<button onclick="restart()">Iniciar do começo</button>':'')
+ $('#results').innerHTML='<h2>Ordem de execução · '+queue.length+'</h2>'+(queue.map((i,j)=>{
+  const t=esc(nameOf(i))
+  return `<div class="track"><button class="song" id="track${i}" onclick="readSong(${j})"><small>${String(j+1).padStart(2,'0')}</small><span>${t}<small>${esc(db.songs[i].artist||'Artista não informado')}</small></span><b>${esc(tone(db.songs[i]))}</b></button>
+  <div class="row"><button aria-label="Subir ${t}" title="Subir" ${j?'':'disabled'} onclick="changeItem(${j},-1)">↑</button><button aria-label="Descer ${t}" title="Descer" ${j+1===queue.length?'disabled':''} onclick="changeItem(${j},1)">↓</button><button aria-label="Remover ${t} da playlist" onclick="changeItem(${j},0)">Remover</button></div></div>`
+ }).join('')||'<p>Esta playlist está vazia. Use “Adicionar músicas” para escolher cifras da biblioteca.</p>')
+}
+function changeItem(j,d){
+ const i=queue[j],l=db.lists[Number(scope.slice(4))]
+ if(d){[queue[j],queue[j+d]]=[queue[j+d],i]}
+ else{
+  queue.splice(j,1);delete db.pos[scope+'-'+i]
+  if(db.pos[scope]===i)delete db.pos[scope]
+ }
+ l.ids=queue.slice();save();drawList()
+ const target=d?i:queue[Math.min(j,queue.length-1)]
+ ;($('#track'+target)||$('#addSongs')).focus()
+ $('#feedback').textContent=nameOf(i)+(d?' • Posição '+(j+d+1):' saiu da playlist e continua na biblioteca.')
+}
+function restart(){queue.forEach(i=>delete db.pos[scope+'-'+i]);readSong(0)}
+function edit(id){stop();let fresh=id===undefined,s=db.songs[id]||{name:'',artist:'',raw:''}
+dlg.innerHTML='<div class="row"><h2 id="dt">'+(fresh?'Importar cifra':'Editar ficha')+'</h2><button class="end" aria-label="Fechar" onclick="dlg.close()">✕</button></div><form><div class="row"><label class="field">Título<input id="nm" placeholder="Opcional"></label><label class="field">Artista<input id="ar" placeholder="Opcional"></label></div>'+(fresh?'<small>Cole a cifra para salvá-la automaticamente neste navegador. Você pode preencher a ficha depois.</small><label>Cifra<textarea required id="raw" autofocus placeholder="Tom: B&#10;&#10;[Intro] B  E/B  B  B/D#  E"></textarea></label>':'')+'<button class="primary">Salvar'+(fresh?' e abrir':' alterações')+'</button></form>';$('#nm').value=s.name;$('#ar').value=s.artist
+function commit(e){e?.preventDefault();let name=$('#nm').value.trim(),artist=$('#ar').value.trim(),raw=fresh?$('#raw').value:s.raw;if(!raw.trim())return;if(name&&artist&&db.songs.some((x,i)=>i!==id&&norm(x.name)===norm(name)&&norm(x.artist)===norm(artist))&&!confirm('Já existe uma música com esse título e artista. Salvar mesmo assim?'))return
+let i=fresh?db.songs.length:id;db.songs[i]={name,artist,raw};save();dlg.close();if(fresh){go('lib');readSong(0,'Cifra adicionada à biblioteca.')}else readSong(idx,'Ficha atualizada.')}
+$('form').onsubmit=commit;if(fresh)$('#raw').onpaste=e=>{let text=e.clipboardData?.getData('text/plain');if(text){e.preventDefault();$('#raw').value=text;commit()}};if(fresh)$('#raw').oninput=e=>{if(e.inputType==='insertFromPaste'||(e.data?.length>1&&e.data.includes('\n'))||(!e.inputType&&e.target.value.includes('\n')))commit()};dlg.showModal()}
+const chord=/^[A-G][#b]?(?:(?:maj|min|dim|aug|sus|add|omit|no|alt|M|m|°|ø|Δ|º|[0-9+()/#-]|b(?=\d)))*(?:\/[A-G][#b]?)?$/
+function paint(raw){
+ return raw.split('\n').map(line=>{
+  // Inspect a normalized copy only. Render original characters and spacing.
+  const head=line.match(/^[\s\u200b-\u200f\u2060*]*(?:\[[^\]]+\]|Tom\s*:)[\s\u200b-\u200f\u2060]*/i)?.[0]||''
+  const tail=line.slice(head.length)
+  const parts=tail.split(/([\s|,;:‖]+)/)
+  const info=parts.map(text=>{
+   const token=text.replace(/[\u200b-\u200f\u2060\ufeff*]/g,'').replace(/♯/g,'#').replace(/♭/g,'b').replace(/−/g,'-')
+   const core=token.replace(/^\[([^\]]+)\]$/,'$1').replace(/^\((.+)\)$/,'$1')
+   return {text,note:chord.test(core),other:!/^([\s|,;:‖%–—-]+|\(?\d+x\)?|x\d+)?$/i.test(token)}
+  })
+  const count=info.filter(t=>t.note).length
+  const unknown=info.filter(t=>!t.note&&t.other).length
+  const musical=count>0&&(!unknown||count>unknown||(/Tom\s*:/i.test(head))||count===1&&unknown===1&&/ {2,}|\t|\u00a0{2,}/.test(tail))
+  return (head?'<em>'+esc(head)+'</em>':'')+info.map(({text,note})=>note&&musical?'<strong>'+esc(text)+'</strong>':esc(text)).join('')
+ }).join('\n')
+}
+function stop(){clearInterval(timer);timer=null;if($('#auto'))$('#auto').textContent='Iniciar rolagem'}
+function auto(){if(timer)return stop();$('#auto').textContent='Pausar rolagem';let el=$('#sheet');timer=setInterval(()=>{el.scrollTop++;if(el.scrollTop+el.clientHeight>=el.scrollHeight-1)stop()},40)}
+function resizeByStep(d){db.size=Math.max(16,Math.min(44,db.size+d));$('#sheet').style.fontSize=db.size+'px';save()}
+function leave(){stop();if(back==='playlist')playlist(+scope.slice(4));else go(back)}
+function readSong(j,msg=''){if(j<0||j>=queue.length)return;stop();if(view!=='read')back=view;view='read';document.body.classList.add('stage');idx=j;let i=queue[j],s=db.songs[i],pk=scope+'-'+i;db.pos[scope]=i;save()
+main.innerHTML='<div class="row"><button class="plain" onclick="leave()">← Voltar</button><span class="k">'+(back==='playlist'?esc(db.lists[+scope.slice(4)].n):'Biblioteca')+' · '+(j+1)+' de '+queue.length+'</span><button class="end" onclick="edit('+i+')">Editar ficha</button></div><div role="status" id="notice">'+esc(msg)+'</div><h1 class="title">'+esc(nameOf(i))+'</h1><div class="row"><span class="muted">'+esc(s.artist||'Artista não informado')+' · Tom '+esc(tone(s))+'</span><button class="end" onclick="plain=!plain;readSong(idx)">'+(plain?'Ver cifra':'Ver original')+'</button><button aria-label="Diminuir fonte" onclick="resizeByStep(-2)">A−</button><button aria-label="Aumentar fonte" onclick="resizeByStep(2)">A+</button></div><div id="sheet" role="region" aria-label="Cifra" tabindex="0" style="font-size:'+db.size+'px">'+(plain?esc(s.raw):paint(s.raw))+'</div><footer><button '+(!j?'disabled':'')+' onclick="readSong(idx-1)">← Anterior</button><button id="auto" onclick="auto()">Iniciar rolagem</button><button class="primary" '+(j===queue.length-1?'disabled':'')+' onclick="readSong(idx+1)">Próxima →</button></footer>'
+let el=$('#sheet');el.scrollTop=db.pos[pk]||0;el.onscroll=()=>{db.pos[pk]=el.scrollTop;save()};main.focus();scrollTo(0,0)}
+document.addEventListener('keydown',e=>{if(view!=='read'||dlg.open||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='Escape')leave();if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();readSong(idx+(e.key==='ArrowLeft'?-1:1))}})
+go('home')
+</script></html>
