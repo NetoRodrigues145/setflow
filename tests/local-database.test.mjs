@@ -15,7 +15,7 @@ test("recusa perfil vazio", () => {
   assert.throws(() => createDatabase(" "), /perfil/);
 });
 
-test("reabertura preserva mÃºsica sem tÃ­tulo e texto exato", async t => {
+test("reabertura preserva música sem título e texto exato", async t => {
   const db = fixture(t);
   const content = "[Intro]  B  E/B\n\u200bB/D#\u00a0    F#7(4/9)\n  Primeira luz";
   await db.transaction("rw", db.songs, db.versions, async () => {
@@ -28,7 +28,7 @@ test("reabertura preserva mÃºsica sem tÃ­tulo e texto exato", async t => {
   assert.equal((await db.versions.get("original")).content, content);
 });
 
-test("mesma mÃºsica em duas playlists, sem repetiÃ§Ã£o dentro da mesma lista", async t => {
+test("mesma música em duas playlists, sem repetição dentro da mesma lista", async t => {
   const db = fixture(t);
   await db.items.add(item);
   await db.items.add({...item, playlistId:"ensaio"});
@@ -36,7 +36,7 @@ test("mesma mÃºsica em duas playlists, sem repetiÃ§Ã£o dentro da mesma lis
   assert.equal(await db.items.count(), 2);
 });
 
-test("colisÃ£o de posiÃ§Ãµes desfaz toda a transaÃ§Ã£o", async t => {
+test("colisão de posições desfaz toda a transação", async t => {
   const db = fixture(t);
   await assert.rejects(db.transaction("rw", db.items, async () => {
     await db.items.add(item);
